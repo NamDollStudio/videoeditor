@@ -6,19 +6,19 @@
 <title>ND's VideoEditor — 가사 영상 편집기</title>
 <meta name="description" content="노래를 듣고 가사 초안을 받아 적고, 고치고 꾸며서 영상으로 내보내는 Windows용 가사 영상 편집기.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#0e111a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ND's VideoEditor">
 <meta property="og:title" content="ND's VideoEditor — 가사 영상 편집기">
 <meta property="og:description" content="노래를 듣고 가사 초안을 받아 적고, 고치고 꾸며서 영상으로 내보내는 Windows용 무료 가사 영상 편집기.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://namdollstudio.github.io/videoeditor/">
-<meta property="og:image" content="https://namdollstudio.github.io/videoeditor/media/link.png">
+<meta property="og:image" content="https://namdollstudio.github.io/videoeditor/media/link.png?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -150,7 +150,7 @@
       <p>설치 없이 폴더째 쓰는 Windows 프로그램입니다. 자동 자막도 인터넷 없이 이 PC에서 만듭니다.</p>
       <p class="buttons"><a class="get" href="https://github.com/NamDollStudio/videoeditor/releases/download/v1.1.0/NDsVideoEditor-1.1.0.zip"><i class="arrow"></i><span><small>WINDOWS 10 · 11 · 955 MB</small>ND's VideoEditor 1.1.0</span></a></p>
       <p class="fine">프로그램 화면은 한국어로 제공됩니다.</p>
-      <p class="fine">파일 무결성 확인용 해시 (SHA-256)<br><code>84266519ee4eb492fcf4651e81289e4015b9be7a9addbfbcc6092e8db1b67566</code></p>
+      <p class="fine">파일 무결성 확인용 해시 (SHA-256)<br><code>59889341559db8d930f4330f7e593f3824810aa5ed8a4eb50bc6facdcf0b3177</code></p>
     </div>
     <img src="media/app-icon.png" alt="" width="168" height="168">
   </div>
@@ -195,8 +195,8 @@
     for (const [s, w] of BLOCKS) { const on = x >= W * s && x < W * (s + w); g.globalAlpha = on || x >= W * (s + w) ? 1 : .45; g.fillStyle = on ? '#4fae56' : '#36823b'; g.beginPath(); g.roundRect(W * s, by, W * w, bz, Math.min(8, bz * .16)); g.fill(); }
     g.globalAlpha = 1;
     const n = Math.min(168, Math.round(W / 7)), m = W / n;
-    for (let i = 0; i < n; i++) { const t = i / n, e = .3 + .7 * Math.abs(Math.sin(t * 8 + .5) * Math.cos(t * 21)), h = wh * e * (.4 + .6 * NOISE[i]); g.fillStyle = t * W < x ? '#4fae56' : '#2b2f38'; g.beginPath(); g.roundRect(t * W + m * .25, wy - h / 2, m * .5, h, m * .25); g.fill(); }
-    const G = g.createLinearGradient(0, 0, W, 0); G.addColorStop(0, '#000'); G.addColorStop(.14, 'rgba(0,0,0,0)'); G.addColorStop(.86, 'rgba(0,0,0,0)'); G.addColorStop(1, '#000'); g.fillStyle = G; g.fillRect(0, by - 2, W, wy + wh / 2 - by + 4);
+    for (let i = 0; i < n; i++) { const t = i / n, e = .3 + .7 * Math.abs(Math.sin(t * 8 + .5) * Math.cos(t * 21)), h = wh * e * (.4 + .6 * NOISE[i]); g.fillStyle = t * W < x ? '#4fae56' : '#2f3542'; g.beginPath(); g.roundRect(t * W + m * .25, wy - h / 2, m * .5, h, m * .25); g.fill(); }
+    const G = g.createLinearGradient(0, 0, W, 0); G.addColorStop(0, '#0b0e16'); G.addColorStop(.14, 'rgba(11,14,22,0)'); G.addColorStop(.86, 'rgba(11,14,22,0)'); G.addColorStop(1, '#0b0e16'); g.fillStyle = G; g.fillRect(0, by - 2, W, wy + wh / 2 - by + 4);
     const s = Math.max(.55, Math.min(1, W / 1180)); g.fillStyle = '#e8ecf3'; g.fillRect(x - 1.5 * s, top + 12 * s, 3 * s, wy + wh * .62 - top - 12 * s);
     g.beginPath(); g.moveTo(x - 11 * s, top); g.lineTo(x + 11 * s, top); g.lineTo(x + 11 * s, top + 16 * s); g.lineTo(x, top + 32 * s); g.lineTo(x - 11 * s, top + 16 * s); g.fill();
   };
