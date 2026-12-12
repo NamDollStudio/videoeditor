@@ -66,13 +66,13 @@
 <section class="part" id="subs">
   <video src="media/auto.mp4" poster="media/auto.jpg" aria-label="자동 자막을 만드는 화면" autoplay muted loop playsinline preload="none"></video>
   <h2 class="green">노래를 듣고 가사 초안을 적습니다</h2>
-  <p>한국어, 영어, 일본어 노래를 인터넷 없이 이 PC에서 받아 적고, 줄마다 시간을 맞춰 타임라인에 놓습니다. 음성 인식이라 틀린 단어와 어긋난 시간이 섞여 나옵니다. 반주가 크거나 노래가 빠르면 더 그렇습니다. 듣고 고쳐 쓰는 초안입니다. 가사가 있으면 붙여 넣으세요. 글자는 그대로 쓰고 시간만 맞춥니다.</p>
+  <p>한국어, 영어, 일본어 노래를 인터넷 연결 없이 받아 적고, 줄마다 시간을 맞춰 타임라인에 놓습니다. 음성 인식이라 틀린 단어와 어긋난 시간이 섞여 나옵니다. 반주가 크거나 노래가 빠르면 더 그렇습니다. 듣고 고쳐 쓰는 초안입니다. 가사가 있으면 붙여 넣으세요. 글자는 그대로 쓰고 시간만 맞춥니다.</p>
 </section>
 
 <section class="duo" id="style">
   <video src="media/style.mp4" poster="media/style.jpg" aria-label="글꼴과 등장 효과를 고르는 화면" autoplay muted loop playsinline preload="none"></video>
   <div><h2>글꼴과 등장 효과</h2>
-  <p>손글씨, 명조, 고딕 등 글꼴 9종이 들어 있고, 이 PC에 깔린 글꼴도 그대로 씁니다. 색, 외곽선, 그림자, 자리를 고르고 닦아내기, 글리치, 네온 같은 효과는 누르면 바로 들어갑니다.</p></div>
+  <p>손글씨, 명조, 고딕 등 글꼴 9종이 들어 있고, PC에 깔린 글꼴도 그대로 씁니다. 색, 외곽선, 그림자, 자리를 고르고 닦아내기, 글리치, 네온 같은 효과는 누르면 바로 들어갑니다.</p></div>
 </section>
 
 <section class="duo flip" id="karaoke">
@@ -151,7 +151,7 @@
   <div class="row">
     <div>
       <h2>다운로드</h2>
-      <p>설치 없이 폴더째 쓰는 Windows 프로그램입니다. 자동 자막도 인터넷 없이 이 PC에서 만듭니다.</p>
+      <p>설치 없이 폴더째 쓰는 Windows 프로그램입니다. 자동 자막도 인터넷 연결 없이 만듭니다.</p>
       <p class="buttons"><a class="get" href="https://github.com/NamDollStudio/videoeditor/releases/download/v1.1.0/NDsVideoEditor-1.1.0.zip"><i class="arrow"></i><span><small>WINDOWS 10 · 11 · 955 MB</small>ND's VideoEditor 1.1.0</span></a></p>
       <p class="fine">프로그램 화면은 한국어로 제공됩니다.</p>
       <p class="fine">파일 무결성 확인용 해시 (SHA-256)<br><code>59889341559db8d930f4330f7e593f3824810aa5ed8a4eb50bc6facdcf0b3177</code></p>
@@ -168,6 +168,8 @@
   <details class="help">
     <summary>실행이 안 되거나 새 버전으로 바꿀 때</summary>
     <ul>
+      <li>폴더에 실행 파일이 여러 개 있습니다. NDsVideoEditor.exe를 여세요. ndsub.exe와 ndvideo.exe는 명령창에서 쓰는 도구입니다.</li>
+      <li>‘스마트 앱 컨트롤이 안전하지 않을 수 있는 앱을 차단했습니다’라는 창은 Windows 11의 보안 기능입니다. 이 프로그램에 아직 디지털 서명이 없어 막힐 수 있습니다. 앱 하나만 허용하는 설정은 없고, Windows 보안의 ‘앱 및 브라우저 컨트롤’에서 스마트 앱 컨트롤을 꺼야 열립니다. 끄면 다른 앱도 이 기능으로 막아 주지 않으니 <a href="https://support.microsoft.com/ko-kr/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions">Microsoft 안내</a>를 읽고 결정하세요.</li>
       <li>창이 뜨지 않으면 Microsoft의 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 런타임</a>을 설치하세요. Windows 11에는 기본으로 들어 있습니다.</li>
       <li>압축은 바탕 화면이나 문서처럼 저장할 수 있는 폴더에 푸세요. Program Files에서는 저장이 안 될 수 있습니다.</li>
       <li>새 버전으로 바꿀 때 이전 폴더의 data 폴더를 새 폴더로 옮기면 설정, 템플릿, 자동 저장이 유지됩니다.</li>
