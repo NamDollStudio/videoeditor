@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 
@@ -27,6 +27,7 @@
     <a class="brand" href="#" aria-label="ND's VideoEditor"><img src="media/app-icon.png" alt="" width="34" height="34"><span><b>ND's</b> VideoEditor</span></a>
     <nav>
       <a href="#how">사용법</a>
+      <a class="fix" href="help.html">실행이 안 될 때</a>
       <a class="dl" href="#get">다운로드</a>
     </nav>
   </div>
@@ -171,17 +172,7 @@
     <p><b>2</b>NDsVideoEditor.exe를 엽니다.</p>
     <p><b>3</b>파란 창이 뜨면 ‘추가 정보’ 다음 ‘실행’.</p>
   </div>
-  <details class="help">
-    <summary>실행이 안 되거나 새 버전으로 바꿀 때</summary>
-    <ul>
-      <li>폴더에 실행 파일이 여러 개 있습니다. NDsVideoEditor.exe를 여세요. ndsub.exe와 ndvideo.exe는 명령창에서 쓰는 도구입니다.</li>
-      <li>‘스마트 앱 컨트롤이 안전하지 않을 수 있는 앱을 차단했습니다’라는 창은 Windows 11의 보안 기능입니다. 이 프로그램에 아직 디지털 서명이 없어 막힐 수 있습니다. 앱 하나만 허용하는 설정은 없고, Windows 보안의 ‘앱 및 브라우저 컨트롤’에서 스마트 앱 컨트롤을 꺼야 열립니다. 끄면 다른 앱도 이 기능으로 막아 주지 않으니 <a href="https://support.microsoft.com/ko-kr/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions">Microsoft 안내</a>를 읽고 결정하세요.</li>
-      <li>창이 뜨지 않으면 Microsoft의 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 런타임</a>을 설치하세요. Windows 11에는 기본으로 들어 있습니다.</li>
-      <li>압축은 바탕 화면이나 문서처럼 저장할 수 있는 폴더에 푸세요. Program Files에서는 저장이 안 될 수 있습니다.</li>
-      <li>새 버전으로 바꿀 때 이전 폴더의 data 폴더를 새 폴더로 옮기면 설정, 템플릿, 자동 저장이 유지됩니다.</li>
-      <li>오류 기록은 data\logs\editor.log에 남습니다.</li>
-    </ul>
-  </details>
+  <a class="helpgo" href="help.html"><span><b>실행이 안 되나요?</b>파란 창, 앱 차단, 창이 안 뜰 때의 해결 방법</span><i></i></a>
   <p class="terms">누구나 무료로 사용할 수 있으며, 제작한 영상에 대한 권리는 이용자에게 있습니다. 프로그램을 수정해 재배포하거나 이름과 로고를 변경해 배포하는 행위는 금지합니다. 자세한 내용은 <a href="terms.html">이용약관</a>을 참고하세요.</p>
 </section>
 

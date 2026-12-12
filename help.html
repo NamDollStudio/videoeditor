@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실행이 안 될 때 — ND's VideoEditor</title>
+<meta name="description" content="ND's VideoEditor를 열 때 나오는 보안 창과 실행 문제를 해결하는 방법.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e111a">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=15">
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="ND's VideoEditor 첫 화면"><img src="media/app-icon.png" alt="" width="34" height="34"><span><b>ND's</b> VideoEditor</span></a>
+    <nav>
+      <a href="index.html#how">사용법</a>
+      <a class="fix on" href="help.html" aria-current="page">실행이 안 될 때</a>
+      <a class="dl" href="index.html#get">다운로드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="fixes">
+  <h1>실행이 안 될 때</h1>
+  <p class="lead">지금 보이는 화면을 고르면 해결 방법으로 이동합니다.</p>
+
+  <nav class="pick" aria-label="증상 고르기">
+    <a href="#smartscreen"><span class="mini blue"><i></i><i></i><em></em></span><b>파란 창이 떴습니다</b><small>‘Windows의 PC 보호’</small></a>
+    <a href="#sac"><span class="mini sac"><i></i><i></i><em></em></span><b>앱이 차단되었다고 나옵니다</b><small>‘스마트 앱 컨트롤’</small></a>
+    <a href="#nothing"><span class="mini none"><i></i></span><b>눌러도 창이 안 뜹니다</b><small>잠깐 떴다 사라질 때도</small></a>
+    <a href="#save"><span class="mini save"><i></i><i></i></span><b>저장이 안 됩니다</b><small>폴더 위치 문제</small></a>
+  </nav>
+
+  <section id="smartscreen">
+    <h2>파란 창 ‘Windows의 PC 보호’</h2>
+    <p>가장 자주 나오는 창입니다. 프로그램에 아직 디지털 서명이 없어 나오며, 아래 순서로 두 번만 누르면 됩니다.</p>
+    <ol class="do two">
+      <li><p><b>‘추가 정보’</b>를 누릅니다.</p>
+        <div class="win blue" aria-hidden="true"><strong>Windows의 PC 보호</strong><span>Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.</span><u class="hit">추가 정보</u><div><kbd>실행 안 함</kbd></div></div></li>
+      <li><p>새로 나온 <b>‘실행’</b>을 누릅니다.</p>
+        <div class="win blue" aria-hidden="true"><strong>Windows의 PC 보호</strong><span>앱: NDsVideoEditor.exe<br>게시자: 알 수 없는 게시자</span><div><kbd class="hit">실행</kbd><kbd>실행 안 함</kbd></div></div></li>
+    </ol>
+  </section>
+
+  <section id="sac">
+    <h2>‘스마트 앱 컨트롤’이 앱을 차단했을 때</h2>
+    <p>서명이 없는 앱을 막는 Windows 11의 보안 기능입니다. 이 창에는 ‘실행’ 버튼이 없고, 앱 하나만 허용하는 설정도 없습니다.</p>
+    <p class="warn"><b>먼저 읽어 주세요</b>이 기능을 끄면 다른 앱도 더는 막아 주지 않습니다. <a href="https://support.microsoft.com/ko-kr/windows/security/threat-malware-protection/smart-app-control-frequently-asked-questions">Microsoft 안내</a>를 읽고 결정하세요. 켜 둔 상태에서는 이 프로그램이 열리지 않을 수 있습니다.</p>
+    <p>끄기로 했다면 이 순서로 찾아갑니다.</p>
+    <ol class="do path">
+      <li><p>시작 메뉴에서 <b>‘Windows 보안’</b>을 엽니다.</p></li>
+      <li><p><b>‘앱 및 브라우저 컨트롤’</b>을 누릅니다.</p></li>
+      <li><p><b>‘스마트 앱 컨트롤 설정’</b>을 눌러 기능을 끕니다.</p></li>
+    </ol>
+  </section>
+
+  <section id="nothing">
+    <h2>눌러도 창이 안 뜰 때</h2>
+    <p>위에서부터 하나씩 확인하세요.</p>
+    <ol class="do">
+      <li><p><b>압축을 먼저 풀었나요?</b>압축 파일 안에서 바로 열면 실행되지 않습니다. 압축 파일을 오른쪽 클릭해 ‘압축 풀기’를 고른 뒤, 풀린 폴더에서 여세요.</p></li>
+      <li><p><b>NDsVideoEditor.exe를 열었나요?</b>초록색 ND 아이콘이 앱입니다.</p>
+        <ul class="files" aria-label="폴더 안의 실행 파일"><li class="yes"><img src="media/app-icon.png" alt="" width="30" height="30">NDsVideoEditor.exe<em>이 파일을 엽니다</em></li><li><i></i>ndsub.exe, ndvideo.exe<em>앱이 아닙니다</em></li></ul>
+        <p class="note">ndsub.exe와 ndvideo.exe는 명령창에서 쓰는 도구로, 1.1.0까지만 들어 있습니다. 지워도 앱은 그대로 작동합니다.</p></li>
+      <li><p><b>그래도 안 뜨면 WebView2를 설치합니다.</b>화면을 그리는 데 필요한 Microsoft 프로그램입니다. Windows 11에는 들어 있고, Windows 10에는 없을 수 있습니다.</p>
+        <a class="go" href="https://developer.microsoft.com/microsoft-edge/webview2/">Microsoft에서 WebView2 다운로드</a></li>
+    </ol>
+  </section>
+
+  <section id="save">
+    <h2>저장이 안 될 때</h2>
+    <p>폴더를 <b>바탕 화면</b>이나 <b>문서</b>로 옮기세요. Program Files 안에서는 Windows가 저장을 막습니다.</p>
+  </section>
+
+  <section id="update">
+    <h2>새 버전으로 바꿀 때</h2>
+    <ol class="do path">
+      <li><p>새 버전의 압축을 <b>새 폴더</b>에 풉니다.</p></li>
+      <li><p>이전 폴더의 <b>data 폴더</b>를 새 폴더로 옮깁니다.</p></li>
+      <li><p>새 폴더의 NDsVideoEditor.exe를 엽니다. 설정, 템플릿, 자동 저장이 유지됩니다.</p></li>
+    </ol>
+  </section>
+
+  <section id="log">
+    <h2>모두 해 봐도 안 될 때</h2>
+    <p>프로그램 폴더의 <code>data\logs\editor.log</code>에 오류 기록이 남습니다. 프로그램을 전해 준 사람에게 이 파일을 보여 주면 원인을 찾기 쉽습니다.</p>
+  </section>
+
+  <a class="back" href="index.html">첫 화면으로</a>
+</main>
+
+<footer>
+  <p>ND's VideoEditor © 2026 NamDoll · <a href="terms.html">이용약관</a> · <a href="opensource.html">오픈소스 라이선스</a></p>
+</footer>
+</body>
+</html>
