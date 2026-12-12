@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 
@@ -113,8 +113,12 @@
 
 <section class="part" id="ytt">
   <button class="yt" data-yt="-NGwJLdah30" data-cc="ko" aria-label="유튜브 자막 예시 영상 재생"><img src="media/ytt_real.jpg?v=3" alt="유튜브 플레이어에서 ‘작년 여름의 색깔은 어땠지’ 자막이 보이는 화면" loading="lazy"></button>
+  <div class="scenes pick" role="group" aria-label="자막 예시 고르기">
+    <button class="now" aria-pressed="true" data-yt="-NGwJLdah30" data-img="media/ytt_real.jpg?v=3" data-alt="유튜브 플레이어에서 ‘작년 여름의 색깔은 어땠지’ 자막이 보이는 화면">부드럽게</button>
+    <button aria-pressed="false" data-yt="eDVXgMTumtQ" data-img="media/ytt_fx.jpg?v=1" data-alt="유튜브 플레이어에서 단어마다 색이 다른 자막과 번역이 보이는 화면">효과</button>
+  </div>
   <h2 class="red">켜고 끄는 유튜브 자막</h2>
-  <p>자막을 영상에 넣는 대신 유튜브 자막 파일(YTT)로 내보낼 수 있습니다. 위 영상은 실제 유튜브입니다. 재생한 뒤 플레이어의 자막 단추로 켜고 꺼 보세요. 색, 크기, 자리는 PC 웹 플레이어에서 그대로 보이고, 글꼴은 유튜브 글꼴로 바뀝니다. 휴대폰 앱과 TV에서는 기본 자막 모양으로 보일 수 있습니다.</p>
+  <p>자막을 영상에 넣는 대신 유튜브 자막 파일(YTT)로 내보낼 수 있습니다. 위 영상은 실제 유튜브입니다. ‘효과’에는 글리치, 타자기, 단어마다 다른 색, 노래방 자막이 차례로 나옵니다. 재생한 뒤 플레이어의 자막 단추로 켜고 꺼 보세요. 색, 크기, 자리는 PC 웹 플레이어에서 그대로 보이고, 글꼴은 유튜브 글꼴로 바뀝니다. 휴대폰 앱과 TV에서는 기본 자막 모양으로 보일 수 있습니다.</p>
 </section>
 
 <section class="duo flip" id="export">
@@ -217,12 +221,26 @@
 <script>
 (() => {
   // 유튜브 영상은 누를 때 불러온다
-  document.querySelectorAll('.yt').forEach((b) => b.addEventListener('click', () => {
+  const play = (b) => {
     const f = document.createElement('iframe');
     f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0' + (b.dataset.cc ? '&cc_load_policy=1&cc_lang_pref=' + b.dataset.cc + '&hl=ko' : '');
     f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     b.replaceWith(f);
-  }));
+    return f;
+  };
+  document.querySelectorAll('.yt').forEach((b) => {
+    let f = null;
+    b.addEventListener('click', () => { f = play(b); });
+    // 예시 고르기: 재생 전이면 그림만, 재생 중이면 영상을 바꾼다
+    const picks = b.nextElementSibling && b.nextElementSibling.matches('.pick') ? [...b.nextElementSibling.querySelectorAll('button')] : [];
+    picks.forEach((k) => k.addEventListener('click', () => {
+      if (k.classList.contains('now')) return;
+      picks.forEach((o) => { o.classList.toggle('now', o === k); o.setAttribute('aria-pressed', o === k); });
+      const img = b.querySelector('img');
+      b.dataset.yt = k.dataset.yt; img.src = k.dataset.img; img.alt = k.dataset.alt;
+      if (f) { f.replaceWith(b); f = play(b); }
+    }));
+  });
   // 소개·사용법 영상: 큰 단추나 장 이름을 누르면 소리와 함께 재생한다
   const films = [...document.querySelectorAll('.film')];
   films.forEach((film) => {
