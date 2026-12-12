@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ND's VideoEditor — 노래에 가사를 얹어 영상으로</title>
+<meta name="description" content="노래를 듣고 가사 초안을 받아 적고, 고치고 꾸며서 영상으로 내보내는 Windows용 가사 영상 편집기.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#111111">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ND's VideoEditor">
+<meta property="og:title" content="ND's VideoEditor — 노래에 가사를 얹어 영상으로">
+<meta property="og:description" content="노래를 듣고 가사 초안을 받아 적고, 고치고 꾸며서 영상으로 내보내는 Windows용 무료 가사 영상 편집기.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://namdollstudio.github.io/videoeditor/">
+<meta property="og:image" content="https://namdollstudio.github.io/videoeditor/media/intro.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=7">
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="#" aria-label="ND's VideoEditor"><img src="media/app-icon.png" alt="" width="34" height="34"><span><b>ND's</b> VideoEditor</span></a>
+    <nav>
+      <a href="#how">사용법</a>
+      <a class="dl" href="#get">내려받기</a>
+    </nav>
+  </div>
+</header>
+<div class="sub"><div class="bar">
+  <a href="#subs">자막</a><a href="#style">글꼴·효과</a><a href="#karaoke">노래방</a><a href="#moods">분위기</a><a href="#blend">합성</a><a href="#mask">마스크</a><a href="#keys">움직임</a><a href="#vertical">세로</a><a href="#ytt">유튜브 자막</a><a href="#export">내보내기</a>
+</div></div>
+
+<main>
+
+<section class="hero">
+  <div class="film" id="film">
+    <video src="media/intro.mp4?v=4" poster="media/intro.jpg" controls preload="metadata" playsinline></video>
+    <button class="start" aria-label="소개 영상 소리와 함께 보기"><span><i></i>소개 영상 보기<small>1분 40초</small></span></button>
+  </div>
+  <div class="scenes" aria-label="소개 영상 장면 고르기"><button data-t="0">처음</button><button data-t="12.2">자동 자막</button><button data-t="14.6">꾸미기</button><button data-t="24.1">분위기</button><button data-t="40.1">합성</button><button data-t="48.1">마스크</button><button data-t="53.5">움직임</button><button data-t="69.5">패널 나누기</button><button data-t="73.5">노래방</button><button data-t="82.3">세로 영상</button><button data-t="91.1">내보내기</button></div>
+  <h1>ND's VideoEditor <span>1.1</span></h1>
+  <p class="tag">노래에 가사를 얹어 영상으로 만드는 편집기</p>
+  <p class="buttons">
+    <a class="get" href="#get"><i class="arrow"></i><span><small>ND'S VIDEOEDITOR 1.1.0</small>무료 내려받기</span></a>
+    <a class="get plain" href="#how"><i class="play"></i><span><small>6분 3초</small>사용법 영상 보기</span></a>
+  </p>
+</section>
+
+<section class="part">
+  <img src="media/editor.webp" alt="ND's VideoEditor 편집 화면" width="3200" height="1800" loading="lazy">
+  <h2 class="blue">넣고, 꾸미고, 내보냅니다</h2>
+  <p>노래와 배경을 넣으면 가사 초안을 받아 적습니다. 틀린 곳을 고치고, 글씨와 분위기를 고른 뒤 영상이나 유튜브 자막으로 내보냅니다. 이 과정이 모두 한 화면에 있습니다.</p>
+</section>
+
+<section class="part" id="subs">
+  <video src="media/auto.mp4" poster="media/auto.jpg" aria-label="자동 자막을 만드는 화면" autoplay muted loop playsinline preload="none"></video>
+  <h2 class="green">노래를 듣고 가사 초안을 적습니다</h2>
+  <p>한국어, 영어, 일본어 노래를 인터넷 없이 이 PC에서 받아 적고, 줄마다 시간을 맞춰 타임라인에 놓습니다. 음성 인식이라 틀린 단어와 어긋난 시간이 섞여 나옵니다. 반주가 크거나 노래가 빠르면 더 그렇습니다. 듣고 고쳐 쓰는 초안입니다. 가사가 있으면 붙여 넣으세요. 글자는 그대로 쓰고 시간만 맞춥니다.</p>
+</section>
+
+<section class="duo" id="style">
+  <video src="media/style.mp4" poster="media/style.jpg" aria-label="글꼴과 등장 효과를 고르는 화면" autoplay muted loop playsinline preload="none"></video>
+  <div><h2>글꼴과 등장 효과</h2>
+  <p>손글씨, 명조, 고딕 등 글꼴 9종이 들어 있고, 이 PC에 깔린 글꼴도 그대로 씁니다. 색, 외곽선, 그림자, 자리를 고르고 닦아내기, 글리치, 네온 같은 효과는 누르면 바로 들어갑니다.</p></div>
+</section>
+
+<section class="duo flip" id="karaoke">
+  <video src="media/uw.mp4" poster="media/uw.jpg" aria-label="단어마다 색이 칠해지는 노래방 효과" autoplay muted loop playsinline preload="none"></video>
+  <div><h2>노래방 효과</h2>
+  <p>받아 적을 때 잰 단어 시간에 맞춰 색이 칠해집니다. 시간이 어긋나게 인식된 곳은 색도 어긋납니다. 틀린 단어는 두 번 눌러 고치고, 줄은 단어 사이를 눌러 나눕니다.</p></div>
+</section>
+
+<section class="part" id="moods">
+  <video src="media/moods.mp4" poster="media/moods.jpg" aria-label="같은 배경에 분위기 열 가지를 차례로 얹은 모습" autoplay muted loop playsinline preload="none"></video>
+  <h2 class="amber">같은 저녁, 다른 날씨</h2>
+  <p>위 영상은 열 가지를 차례로 얹어 본 모습입니다. 비 오는 창문, 눈, 꽃잎, 불꽃놀이, 빛샘, 필름 입자까지 분위기 12가지. 얹기만 하면 노래 끝까지 깔리고, 양과 빠르기를 조절합니다.</p>
+</section>
+
+<section class="duo" id="blend">
+  <video src="media/fire.mp4" poster="media/fire.jpg" aria-label="불꽃놀이 영상을 스크린으로 얹은 모습" autoplay muted loop playsinline preload="none"></video>
+  <div><h2>검은 바탕은 사라지고, 빛만</h2>
+  <p>직접 넣은 불꽃놀이 영상입니다. 검은 바탕에 찍힌 영상을 위에 얹고 섞는 방법을 ‘스크린’으로 바꾸면 빛만 남습니다. 섞는 방법(합성 모드)은 스크린, 오버레이, 곱하기 등 19가지입니다.</p></div>
+</section>
+
+<section class="part" id="mask">
+  <img src="media/mask.webp" alt="‘베란다’ 글자 안에 저녁 풍경이 보이고, 문구를 ‘여름밤’으로 바꾸면 모양도 바뀐다." width="1920" height="540" loading="lazy">
+  <h2 class="red">글자가 창문이 됩니다</h2>
+  <p>제목 같은 텍스트 블록을 마스크로 켜면 영상이 글자 모양으로 보입니다. 문구는 언제든 고칩니다.</p>
+</section>
+
+<section class="part" id="keys">
+  <video src="media/keys.mp4" poster="media/keys.jpg" aria-label="키를 찍어 움직임을 넣는 화면" autoplay muted loop playsinline preload="none"></video>
+  <h2 class="green">키를 찍으면 움직입니다</h2>
+  <p>크기, 위치, 회전, 불투명도마다 따로 키를 찍습니다. 시간을 옮겨 두 군데 이상 찍으면 그 사이가 이어져 움직입니다. 키를 끌어 시간을 옮기고, 튕기기, 출렁이기 같은 움직임은 곡선 그림에서 고릅니다.</p>
+</section>
+
+<section class="duo tall" id="vertical">
+  <video src="media/vertical.mp4" poster="media/vertical.jpg" aria-label="번역이 함께 나오는 세로 영상" autoplay muted loop playsinline preload="none"></video>
+  <div><h2>쇼츠 · 릴스 세로 영상</h2>
+  <p>가로, 세로, 정사각을 처음에 고릅니다. 준비한 번역을 붙여 넣으면 가사 줄 아래에 함께 나옵니다. 번역을 대신 해 주지는 않습니다.</p></div>
+</section>
+
+<section class="part" id="ytt">
+  <button class="yt" data-yt="-NGwJLdah30" data-cc="ko" aria-label="유튜브 자막 예시 영상 재생"><img src="media/ytt_real.jpg" alt="유튜브 플레이어에서 ‘작년 여름의 색깔은 어땠지’ 자막이 보이는 화면" loading="lazy"></button>
+  <h2 class="red">켜고 끄는 유튜브 자막</h2>
+  <p>자막을 영상에 넣는 대신 유튜브 자막 파일(YTT)로 내보낼 수 있습니다. 위 영상은 실제 유튜브입니다. 재생한 뒤 플레이어의 자막 단추로 켜고 꺼 보세요. 색, 크기, 자리는 PC 웹 플레이어에서 그대로 보이고, 글꼴은 유튜브 글꼴로 바뀝니다. 휴대폰 앱과 TV에서는 기본 자막 모양으로 보일 수 있습니다.</p>
+</section>
+
+<section class="duo flip" id="export">
+  <video src="media/export.mp4" poster="media/export.jpg" aria-label="영상을 내보내는 화면" autoplay muted loop playsinline preload="none"></video>
+  <div><h2>MP4로 내보내기</h2>
+  <p>화질과 구간을 정해 내보냅니다. 엔비디아, AMD, 인텔 그래픽 카드의 인코더를 쓸 수 있는 PC에서는 더 빠릅니다.</p></div>
+</section>
+
+<section class="more">
+  <h2>그 밖에</h2>
+  <ul>
+    <li><b>자동 저장과 복구</b>저장 전에 꺼지면 마지막 자동 저장 시점부터 이어집니다</li>
+    <li><b>되돌리기</b>무엇을 되돌리는지 이름으로 보여 줍니다</li>
+    <li><b>내 템플릿</b>만든 글씨 모양을 저장해 다음 곡에 씁니다</li>
+    <li><b>미디어 모으기</b>다른 PC로 옮길 때 파일을 한 폴더에</li>
+    <li><b>자르기와 속도</b>영상과 소리를 자르고 빠르기를 바꿉니다</li>
+    <li><b>페이드와 흐림</b>배경을 어둡게, 흐리게, 천천히 확대</li>
+  </ul>
+</section>
+
+<section class="part" id="how">
+  <div class="film">
+    <video src="media/howto.mp4?v=1" poster="media/how.jpg" controls preload="none" playsinline></video>
+    <button class="start" aria-label="사용법 영상 소리와 함께 보기"><span><i></i>사용법 영상 보기<small>6분 3초</small></span></button>
+  </div>
+  <div class="scenes wrap" aria-label="사용법 영상 장 고르기"><button data-t="0.1">처음</button><button data-t="6.5">시작하기</button><button data-t="16.1">노래와 배경 넣기</button><button data-t="31.3">자동 자막 만들기</button><button data-t="59.9">자막 고치기</button><button data-t="83.6">패널 나눠 보기</button><button data-t="111.7">자막 꾸미기</button><button data-t="145.2">분위기 얹기</button><button data-t="178.3">합성 모드</button><button data-t="198.5">글자 마스크</button><button data-t="219">움직임 넣기 (키)</button><button data-t="258.6">내보내기</button><button data-t="276.2">유튜브 자막(YTT)</button><button data-t="305.4">저장 · 옮기기 · 단축키</button><button data-t="323.8">완성 영상</button></div>
+  <h2>처음부터 끝까지, 사용법</h2>
+  <p>한 곡을 완성하는 과정을 그대로 보여 줍니다. 영상 아래의 이름을 누르면 그 장부터 봅니다.</p>
+</section>
+
+</main>
+
+<section class="band" id="get">
+  <div class="row">
+    <div>
+      <h2>내려받기</h2>
+      <p>설치 없이 폴더째 쓰는 Windows 프로그램입니다. 자동 자막도 인터넷 없이 이 PC에서 만듭니다.</p>
+      <p class="buttons"><a class="get" href="https://github.com/NamDollStudio/videoeditor/releases/download/v1.1.0/NDsVideoEditor-1.1.0.zip"><i class="arrow"></i><span><small>WINDOWS 10 · 11 · 955 MB</small>ND's VideoEditor 1.1.0</span></a></p>
+      <p class="fine">파일 무결성 확인용 해시 (SHA-256)<br><code>84266519ee4eb492fcf4651e81289e4015b9be7a9addbfbcc6092e8db1b67566</code></p>
+    </div>
+    <img src="media/app-icon.png" alt="" width="168" height="168">
+  </div>
+</section>
+<section class="band alt">
+  <div class="row steps">
+    <p><b>1</b>압축을 풉니다.</p>
+    <p><b>2</b>NDsVideoEditor.exe를 엽니다.</p>
+    <p><b>3</b>파란 창이 뜨면 ‘추가 정보’ 다음 ‘실행’.</p>
+  </div>
+  <details class="help">
+    <summary>실행이 안 되거나 새 버전으로 바꿀 때</summary>
+    <ul>
+      <li>창이 뜨지 않으면 Microsoft의 <a href="https://developer.microsoft.com/microsoft-edge/webview2/">WebView2 런타임</a>을 설치하세요. Windows 11에는 기본으로 들어 있습니다.</li>
+      <li>압축은 바탕 화면이나 문서처럼 저장할 수 있는 폴더에 푸세요. Program Files에서는 저장이 안 될 수 있습니다.</li>
+      <li>새 버전으로 바꿀 때 이전 폴더의 data 폴더를 새 폴더로 옮기면 설정, 템플릿, 자동 저장이 유지됩니다.</li>
+      <li>오류 기록은 data\logs\editor.log에 남습니다.</li>
+    </ul>
+  </details>
+  <p class="terms">누구나 무료로 사용할 수 있으며, 제작한 영상에 대한 권리는 이용자에게 있습니다. 프로그램을 수정해 재배포하거나 이름과 로고를 변경해 배포하는 행위는 금지합니다. 자세한 내용은 <a href="terms.html">이용약관</a>을 참고하세요.</p>
+</section>
+
+<footer>
+  <p>ND's VideoEditor © 2026 NamDoll · <a href="terms.html">이용약관</a> · <a href="opensource.html">오픈소스 라이선스</a></p>
+</footer>
+
+<script>
+(() => {
+  // 유튜브 영상은 누를 때 불러온다
+  document.querySelectorAll('.yt').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + b.dataset.yt + '?autoplay=1&rel=0' + (b.dataset.cc ? '&cc_load_policy=1&cc_lang_pref=' + b.dataset.cc + '&hl=ko' : '');
+    f.title = b.getAttribute('aria-label'); f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    b.replaceWith(f);
+  }));
+  // 소개·사용법 영상: 큰 단추나 장 이름을 누르면 소리와 함께 재생한다
+  const films = [...document.querySelectorAll('.film')];
+  films.forEach((film) => {
+    const v = film.querySelector('video'), scenes = [...film.nextElementSibling.querySelectorAll('button')];
+    v.controls = false;
+    const begin = (t) => {
+      films.forEach((f) => { if (f !== film) f.querySelector('video').pause(); });
+      film.classList.add('on'); v.controls = true;
+      if (t !== undefined) v.currentTime = t;
+      v.play().catch(() => {}); v.focus({ preventScroll: true });
+    };
+    film.querySelector('.start').addEventListener('click', () => begin());
+    scenes.forEach((b) => b.addEventListener('click', () => {
+      begin(+b.dataset.t);
+      const r = film.getBoundingClientRect();
+      if (r.top < 52 || r.bottom > innerHeight) film.scrollIntoView({ block: 'start' });
+    }));
+    v.addEventListener('timeupdate', () => {
+      const now = film.classList.contains('on') ? scenes.filter((b) => +b.dataset.t <= v.currentTime + 0.05).pop() : null;
+      scenes.forEach((b) => b.classList.toggle('now', b === now));
+    });
+    v.addEventListener('ended', () => { film.classList.remove('on'); v.controls = false; v.load(); scenes.forEach((b) => b.classList.remove('now')); });
+    // 다른 곳으로 내려가면 멈춘다 (소리가 계속 나지 않게)
+    new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting && document.pictureInPictureElement !== v) v.pause(); })).observe(film);
+  });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const vids = document.querySelectorAll('video[autoplay]');
+  if (still) { vids.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); v.controls = true; }); return; }
+  const io = new IntersectionObserver((es) => es.forEach((e) => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: 0.2 });
+  vids.forEach((v) => io.observe(v));
+})();
+</script>
+</body>
+</html>
