@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 
@@ -48,9 +48,13 @@
     </p>
   </div>
   <div class="film" id="film">
-    <video src="media/intro.mp4?v=4" controls preload="none" playsinline></video>
+    <video src="media/intro.mp4?v=5" controls preload="none" playsinline></video>
   </div>
   <div class="scenes" aria-label="소개 영상 장면 고르기"><button data-t="0">처음</button><button data-t="12.2">자동 자막</button><button data-t="14.6">꾸미기</button><button data-t="24.1">분위기</button><button data-t="40.1">합성</button><button data-t="48.1">마스크</button><button data-t="53.5">움직임</button><button data-t="69.5">패널 나누기</button><button data-t="73.5">노래방</button><button data-t="82.3">세로 영상</button><button data-t="91.1">내보내기</button></div>
+  <p class="cta under">
+    <a href="#get">무료 다운로드<small>Windows 10 · 11</small></a>
+    <button type="button" id="introClose">영상 닫기</button>
+  </p>
 </section>
 
 <section class="part">
@@ -133,10 +137,10 @@
 
 <section class="part" id="how">
   <div class="film">
-    <video src="media/howto.mp4?v=1" poster="media/how.jpg" controls preload="none" playsinline></video>
+    <video src="media/howto.mp4?v=2" poster="media/how.jpg" controls preload="none" playsinline></video>
     <button class="start" aria-label="사용법 영상 소리와 함께 보기"><span><i></i>사용법 영상 보기<small>6분 3초</small></span></button>
   </div>
-  <div class="scenes wrap" aria-label="사용법 영상 장 고르기"><button data-t="0.1">처음</button><button data-t="6.5">시작하기</button><button data-t="16.1">노래와 배경 넣기</button><button data-t="31.3">자동 자막 만들기</button><button data-t="59.9">자막 고치기</button><button data-t="83.6">패널 나눠 보기</button><button data-t="111.7">자막 꾸미기</button><button data-t="145.2">분위기 얹기</button><button data-t="178.3">합성 모드</button><button data-t="198.5">글자 마스크</button><button data-t="219">움직임 넣기 (키)</button><button data-t="258.6">내보내기</button><button data-t="276.2">유튜브 자막(YTT)</button><button data-t="305.4">저장 · 옮기기 · 단축키</button><button data-t="323.8">완성 영상</button></div>
+  <div class="scenes wrap" aria-label="사용법 영상 장 고르기"><button data-t="0.1">처음</button><button data-t="6.5">시작하기</button><button data-t="16.1">노래와 배경 넣기</button><button data-t="31.3">자동 자막 만들기</button><button data-t="59.9">자막 고치기</button><button data-t="83.6">패널 나눠 보기</button><button data-t="111.7">자막 꾸미기</button><button data-t="145.2">분위기 얹기</button><button data-t="178.3">합성 모드</button><button data-t="198.5">글자 마스크</button><button data-t="219">움직임 넣기 (키)</button><button data-t="258.6">내보내기</button><button data-t="276.2">유튜브 자막(YTT)</button><button data-t="305.4">저장 · 옮기기 · 단축키</button><button data-t="324.5">완성 영상</button></div>
   <h2>처음부터 끝까지, 사용법</h2>
   <p>한 곡을 완성하는 과정을 그대로 보여 줍니다. 영상 아래의 이름을 누르면 그 장부터 봅니다.</p>
 </section>
@@ -239,7 +243,9 @@
       const now = film.classList.contains('on') ? scenes.filter((b) => +b.dataset.t <= v.currentTime + 0.05).pop() : null;
       scenes.forEach((b) => b.classList.toggle('now', b === now));
     });
-    v.addEventListener('ended', () => { film.classList.remove('on'); if (film.closest('.hero')) film.closest('.hero').classList.remove('watch'); v.controls = false; v.load(); scenes.forEach((b) => b.classList.remove('now')); });
+    const end = () => { film.classList.remove('on'); if (hero) hero.classList.remove('watch'); v.controls = false; v.load(); scenes.forEach((b) => b.classList.remove('now')); };
+    v.addEventListener('ended', end);
+    if (hero) document.getElementById('introClose').addEventListener('click', () => { v.pause(); end(); document.getElementById('introPlay').focus({ preventScroll: true }); });
     // 다른 곳으로 내려가면 멈춘다 (소리가 계속 나지 않게)
     new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting && document.pictureInPictureElement !== v) v.pause(); })).observe(film);
   });
