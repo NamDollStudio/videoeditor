@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ND's VideoEditor — 노래에 가사를 얹어 영상으로</title>
+<title>ND's VideoEditor — 가사 영상 편집기</title>
 <meta name="description" content="노래를 듣고 가사 초안을 받아 적고, 고치고 꾸며서 영상으로 내보내는 Windows용 가사 영상 편집기.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ND's VideoEditor">
-<meta property="og:title" content="ND's VideoEditor — 노래에 가사를 얹어 영상으로">
+<meta property="og:title" content="ND's VideoEditor — 가사 영상 편집기">
 <meta property="og:description" content="노래를 듣고 가사 초안을 받아 적고, 고치고 꾸며서 영상으로 내보내는 Windows용 무료 가사 영상 편집기.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://namdollstudio.github.io/videoeditor/">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 
@@ -37,18 +37,20 @@
 
 <main>
 
-<section class="hero">
+<section class="hero" id="hero">
+  <div class="stage">
+    <canvas aria-hidden="true"></canvas>
+    <h1><b>ND's</b><span>VideoEditor</span></h1>
+    <p class="tag">가사 영상 편집기</p>
+    <p class="cta">
+      <a href="#get">무료 내려받기<small>Windows 10 · 11</small></a>
+      <button type="button" id="introPlay"><i></i>소개 영상<small>1분 40초</small></button>
+    </p>
+  </div>
   <div class="film" id="film">
-    <video src="media/intro.mp4?v=4" poster="media/hero.jpg" controls preload="metadata" playsinline></video>
-    <button class="start" aria-label="소개 영상 소리와 함께 보기"><span><i></i>소개 영상 보기<small>1분 40초</small></span></button>
+    <video src="media/intro.mp4?v=4" controls preload="none" playsinline></video>
   </div>
   <div class="scenes" aria-label="소개 영상 장면 고르기"><button data-t="0">처음</button><button data-t="12.2">자동 자막</button><button data-t="14.6">꾸미기</button><button data-t="24.1">분위기</button><button data-t="40.1">합성</button><button data-t="48.1">마스크</button><button data-t="53.5">움직임</button><button data-t="69.5">패널 나누기</button><button data-t="73.5">노래방</button><button data-t="82.3">세로 영상</button><button data-t="91.1">내보내기</button></div>
-  <h1>ND's VideoEditor <span>1.1</span></h1>
-  <p class="tag">노래에 가사를 얹어 영상으로 만드는 편집기</p>
-  <p class="buttons">
-    <a class="get" href="#get"><i class="arrow"></i><span><small>ND'S VIDEOEDITOR 1.1.0</small>무료 내려받기</span></a>
-    <a class="get plain" href="#how"><i class="play"></i><span><small>6분 3초</small>사용법 영상 보기</span></a>
-  </p>
 </section>
 
 <section class="part">
@@ -176,6 +178,37 @@
 </footer>
 
 <script>
+// 첫 화면: 재생선이 한 번 지나가며 ND's를 칠하고 이름 사이에 멈춘다
+(() => {
+  const stage = document.querySelector('.stage'), cv = stage.querySelector('canvas'), g = cv.getContext('2d'), nd = stage.querySelector('h1 b'), ve = stage.querySelector('h1 span');
+  const BLOCKS = [[0, .1], [.112, .14], [.264, .3], [.576, .1], [.688, .17], [.87, .13]];
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647, NOISE = Array.from({ length: 168 }, rnd);
+  let k = 0;
+  const draw = () => {
+    const r = stage.getBoundingClientRect(), W = r.width, H = r.height, q = devicePixelRatio || 1;
+    if (!W) return;
+    const bw = Math.round(W * q), bh = Math.round(H * q); if (cv.width !== bw || cv.height !== bh) { cv.width = bw; cv.height = bh; }
+    g.setTransform(q, 0, 0, q, 0, 0); g.clearRect(0, 0, W, H);
+    const a = nd.getBoundingClientRect(), b = ve.getBoundingClientRect(), stop = (a.right + b.left) / 2 - r.left, x = stop * k;
+    const u = a.height, by = a.bottom - r.top + u * 1.12, bz = u * .42, wy = by + bz + u * .62, wh = u * .82, top = a.top - r.top - u * .62;
+    nd.style.setProperty('--p', Math.max(0, Math.min(100, (x + r.left - a.left) / a.width * 100)) + '%');
+    for (const [s, w] of BLOCKS) { const on = x >= W * s && x < W * (s + w); g.globalAlpha = on || x >= W * (s + w) ? 1 : .45; g.fillStyle = on ? '#4fae56' : '#36823b'; g.beginPath(); g.roundRect(W * s, by, W * w, bz, Math.min(8, bz * .16)); g.fill(); }
+    g.globalAlpha = 1;
+    const n = Math.min(168, Math.round(W / 7)), m = W / n;
+    for (let i = 0; i < n; i++) { const t = i / n, e = .3 + .7 * Math.abs(Math.sin(t * 8 + .5) * Math.cos(t * 21)), h = wh * e * (.4 + .6 * NOISE[i]); g.fillStyle = t * W < x ? '#4fae56' : '#2b2f38'; g.beginPath(); g.roundRect(t * W + m * .25, wy - h / 2, m * .5, h, m * .25); g.fill(); }
+    const G = g.createLinearGradient(0, 0, W, 0); G.addColorStop(0, '#000'); G.addColorStop(.14, 'rgba(0,0,0,0)'); G.addColorStop(.86, 'rgba(0,0,0,0)'); G.addColorStop(1, '#000'); g.fillStyle = G; g.fillRect(0, by - 2, W, wy + wh / 2 - by + 4);
+    const s = Math.max(.55, Math.min(1, W / 1180)); g.fillStyle = '#e8ecf3'; g.fillRect(x - 1.5 * s, top + 12 * s, 3 * s, wy + wh * .62 - top - 12 * s);
+    g.beginPath(); g.moveTo(x - 11 * s, top); g.lineTo(x + 11 * s, top); g.lineTo(x + 11 * s, top + 16 * s); g.lineTo(x, top + 32 * s); g.lineTo(x - 11 * s, top + 16 * s); g.fill();
+  };
+  new ResizeObserver(draw).observe(stage);
+  const ready = document.fonts && document.fonts.load ? Promise.race([document.fonts.load('700 80px Pretendard'), new Promise((r) => setTimeout(r, 1200))]) : Promise.resolve();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.hidden) { k = 1; draw(); ready.then(draw, draw); return; }
+  draw();
+  const run = () => { const t0 = performance.now() + 250, D = 2400; const step = (t) => { const v = Math.max(0, Math.min(1, (t - t0) / D)); k = 1 - Math.pow(1 - v, 2.6); draw(); if (v < 1) requestAnimationFrame(step); }; requestAnimationFrame(step); };
+  ready.then(run, run);
+})();
+</script>
+<script>
 (() => {
   // 유튜브 영상은 누를 때 불러온다
   document.querySelectorAll('.yt').forEach((b) => b.addEventListener('click', () => {
@@ -191,11 +224,12 @@
     v.controls = false;
     const begin = (t) => {
       films.forEach((f) => { if (f !== film) f.querySelector('video').pause(); });
-      film.classList.add('on'); v.controls = true;
+      film.classList.add('on'); if (film.closest('.hero')) film.closest('.hero').classList.add('watch'); v.controls = true;
       if (t !== undefined) v.currentTime = t;
       v.play().catch(() => {}); v.focus({ preventScroll: true });
     };
-    film.querySelector('.start').addEventListener('click', () => begin());
+    const hero = film.closest('.hero');
+    (hero ? document.getElementById('introPlay') : film.querySelector('.start')).addEventListener('click', () => { begin(); if (hero) hero.scrollIntoView({ block: 'start' }); });
     scenes.forEach((b) => b.addEventListener('click', () => {
       begin(+b.dataset.t);
       const r = film.getBoundingClientRect();
@@ -205,7 +239,7 @@
       const now = film.classList.contains('on') ? scenes.filter((b) => +b.dataset.t <= v.currentTime + 0.05).pop() : null;
       scenes.forEach((b) => b.classList.toggle('now', b === now));
     });
-    v.addEventListener('ended', () => { film.classList.remove('on'); v.controls = false; v.load(); scenes.forEach((b) => b.classList.remove('now')); });
+    v.addEventListener('ended', () => { film.classList.remove('on'); if (film.closest('.hero')) film.closest('.hero').classList.remove('watch'); v.controls = false; v.load(); scenes.forEach((b) => b.classList.remove('now')); });
     // 다른 곳으로 내려가면 멈춘다 (소리가 계속 나지 않게)
     new IntersectionObserver((es) => es.forEach((e) => { if (!e.isIntersecting && document.pictureInPictureElement !== v) v.pause(); })).observe(film);
   });
