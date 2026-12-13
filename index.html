@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ND's VideoEditor — 가사 영상 편집기</title>
-<meta name="description" content="노래를 듣고 가사 초안을 받아 적고, 고치고 꾸며서 영상으로 내보내는 Windows용 가사 영상 편집기.">
+<meta name="description" content="노래에서 가사 자막의 초안을 자동으로 만들고, 고치고 꾸며서 영상으로 내보내는 Windows용 가사 영상 편집기.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e111a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ND's VideoEditor">
 <meta property="og:title" content="ND's VideoEditor — 가사 영상 편집기">
-<meta property="og:description" content="노래를 듣고 가사 초안을 받아 적고, 고치고 꾸며서 영상으로 내보내는 Windows용 무료 가사 영상 편집기.">
+<meta property="og:description" content="노래에서 가사 자막의 초안을 자동으로 만들고, 고치고 꾸며서 영상으로 내보내는 Windows용 무료 가사 영상 편집기.">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://namdollstudio.github.io/videoeditor/">
 <meta property="og:image" content="https://namdollstudio.github.io/videoeditor/media/link.png?v=2">
@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=17">
 </head>
 <body>
 
@@ -34,7 +34,7 @@
   </div>
 </header>
 <div class="sub"><div class="bar">
-  <a href="#subs">자막</a><a href="#style">글꼴·효과</a><a href="#karaoke">노래방</a><a href="#moods">분위기</a><a href="#blend">합성</a><a href="#mask">마스크</a><a href="#keys">움직임</a><a href="#vertical">세로</a><a href="#ytt">유튜브 자막</a><a href="#export">내보내기</a>
+  <a href="#subs">자동 자막</a><a href="#karaoke">노래방</a><a href="#vertical">번역 · 세로</a><a href="#ytt">유튜브 자막</a><a href="#moods">분위기</a><a href="#tools">편집 기능</a><a href="#how">사용법 영상</a>
 </div></div>
 
 <main>
@@ -50,7 +50,7 @@
     </p>
   </div>
   <div class="film" id="film">
-    <video src="media/intro.mp4?v=6" controls preload="none" playsinline></video>
+    <video src="media/intro.mp4?v=7" controls preload="none" playsinline></video>
   </div>
   <div class="scenes" aria-label="소개 영상 장면 고르기"><button data-t="0">처음</button><button data-t="12.2">자동 자막</button><button data-t="14.6">꾸미기</button><button data-t="24.1">분위기</button><button data-t="40.1">합성</button><button data-t="48.1">마스크</button><button data-t="53.5">움직임</button><button data-t="69.5">패널 나누기</button><button data-t="73.5">노래방</button><button data-t="82.3">세로 영상</button><button data-t="91.1">내보내기</button></div>
   <p class="cta under">
@@ -61,74 +61,63 @@
 
 <section class="part">
   <img src="media/editor.webp?v=2" alt="ND's VideoEditor 편집 화면" width="3200" height="1800" loading="lazy">
-  <h2 class="blue">넣고, 꾸미고, 내보냅니다</h2>
-  <p>노래와 배경을 넣으면 가사 초안을 받아 적습니다. 틀린 곳을 고치고, 글씨와 분위기를 고른 뒤 영상이나 유튜브 자막으로 내보냅니다. 이 과정이 모두 한 화면에 있습니다.</p>
+  <h2 class="blue">노래에서 가사 영상까지</h2>
+  <p>노래와 배경을 넣고 단추를 누르면 가사 자막의 초안이 자동으로 만들어집니다. 틀린 곳을 고치고 글씨와 분위기를 고른 뒤, 영상이나 유튜브 자막으로 내보냅니다.</p>
 </section>
 
 <section class="part" id="subs">
   <video src="media/auto.mp4" poster="media/auto.jpg" aria-label="자동 자막을 만드는 화면" autoplay muted loop playsinline preload="none"></video>
-  <h2 class="green">노래를 듣고 가사 초안을 적습니다</h2>
-  <p>한국어, 영어, 일본어 노래를 인터넷 연결 없이 받아 적고, 줄마다 시간을 맞춰 타임라인에 놓습니다. 음성 인식이라 틀린 단어와 어긋난 시간이 섞여 나옵니다. 반주가 크거나 노래가 빠르면 더 그렇습니다. 듣고 고쳐 쓰는 초안입니다. 가사가 있으면 붙여 넣으세요. 글자는 그대로 쓰고 시간만 맞춥니다.</p>
+  <h2 class="green">자동 자막 만들기</h2>
+  <p>단추를 누르면 프로그램이 노래를 듣고 가사를 받아 적어, 줄과 단어마다 시간을 맞춘 자막을 타임라인에 놓습니다. 한국어, 영어, 일본어를 지원하고 인터넷 연결이 필요 없습니다. 이미 가사가 있으면 붙여 넣으세요. 글자는 그대로 두고 시간만 맞춥니다.</p>
+  <p class="note">음성 인식으로 만드는 초안이라 틀린 단어와 어긋난 시간이 섞여 나옵니다. 반주가 크거나 빠른 노래에서는 더 많으니 듣고 고쳐 주세요.</p>
 </section>
 
-<section class="duo" id="style">
-  <video src="media/style.mp4" poster="media/style.jpg" aria-label="글꼴과 등장 효과를 고르는 화면" autoplay muted loop playsinline preload="none"></video>
-  <div><h2>글꼴과 등장 효과</h2>
-  <p>손글씨, 명조, 고딕 등 글꼴 9종이 들어 있고, PC에 깔린 글꼴도 그대로 씁니다. 색, 외곽선, 그림자, 자리를 고르고 닦아내기, 글리치, 네온 같은 효과는 누르면 바로 들어갑니다.</p></div>
-</section>
-
-<section class="duo flip" id="karaoke">
+<section class="duo" id="karaoke">
   <video src="media/uw.mp4" poster="media/uw.jpg" aria-label="단어마다 색이 칠해지는 노래방 효과" autoplay muted loop playsinline preload="none"></video>
-  <div><h2>노래방 효과</h2>
-  <p>받아 적을 때 잰 단어 시간에 맞춰 색이 칠해집니다. 시간이 어긋나게 인식된 곳은 색도 어긋납니다. 틀린 단어는 두 번 눌러 고치고, 줄은 단어 사이를 눌러 나눕니다.</p></div>
-</section>
-
-<section class="part" id="moods">
-  <video src="media/moods.mp4" poster="media/moods.jpg" aria-label="같은 배경에 분위기 열 가지를 차례로 얹은 모습" autoplay muted loop playsinline preload="none"></video>
-  <h2 class="amber">같은 저녁, 다른 날씨</h2>
-  <p>위 영상은 열 가지를 차례로 얹어 본 모습입니다. 비 오는 창문, 눈, 꽃잎, 불꽃놀이, 빛샘, 필름 입자까지 분위기 12가지. 얹기만 하면 노래 끝까지 깔리고, 양과 빠르기를 조절합니다.</p>
-</section>
-
-<section class="duo" id="blend">
-  <video src="media/fire.mp4" poster="media/fire.jpg" aria-label="불꽃놀이 영상을 스크린으로 얹은 모습" autoplay muted loop playsinline preload="none"></video>
-  <div><h2>검은 바탕은 사라지고, 빛만</h2>
-  <p>직접 넣은 불꽃놀이 영상입니다. 검은 바탕에 찍힌 영상을 위에 얹고 섞는 방법을 ‘스크린’으로 바꾸면 빛만 남습니다. 섞는 방법(합성 모드)은 스크린, 오버레이, 곱하기 등 19가지입니다.</p></div>
-</section>
-
-<section class="part" id="mask">
-  <img src="media/mask.webp" alt="‘베란다’ 글자 안에 저녁 풍경이 보이고, 문구를 ‘여름밤’으로 바꾸면 모양도 바뀐다." width="1920" height="540" loading="lazy">
-  <h2 class="red">글자가 창문이 됩니다</h2>
-  <p>제목 같은 텍스트 블록을 마스크로 켜면 영상이 글자 모양으로 보입니다. 문구는 언제든 고칩니다.</p>
-</section>
-
-<section class="part" id="keys">
-  <video src="media/keys.mp4" poster="media/keys.jpg" aria-label="키를 찍어 움직임을 넣는 화면" autoplay muted loop playsinline preload="none"></video>
-  <h2 class="green">키를 찍으면 움직입니다</h2>
-  <p>크기, 위치, 회전, 불투명도마다 따로 키를 찍습니다. 시간을 옮겨 두 군데 이상 찍으면 그 사이가 이어져 움직입니다. 키를 끌어 시간을 옮기고, 튕기기, 출렁이기 같은 움직임은 곡선 그림에서 고릅니다.</p>
+  <div><h2>단어마다 칠해지는 노래방 자막</h2>
+  <p>자동 자막이 잰 단어 시간에 맞춰 색이 칠해집니다. 시간이 어긋나게 인식된 곳은 색도 어긋납니다. 틀린 단어는 두 번 눌러 고치고, 단어 사이를 누르면 줄이 나뉩니다.</p></div>
 </section>
 
 <section class="duo tall" id="vertical">
   <video src="media/vertical.mp4" poster="media/vertical.jpg" aria-label="번역이 함께 나오는 세로 영상" autoplay muted loop playsinline preload="none"></video>
-  <div><h2>쇼츠 · 릴스 세로 영상</h2>
-  <p>가로, 세로, 정사각을 처음에 고릅니다. 준비한 번역을 붙여 넣으면 가사 줄 아래에 함께 나옵니다. 번역을 대신 해 주지는 않습니다.</p></div>
+  <div><h2>번역 자막과 세로 영상</h2>
+  <p>준비한 번역을 붙여 넣으면 가사 줄 아래에 함께 나옵니다. 번역을 대신 해 주지는 않습니다. 화면은 가로, 세로(쇼츠 · 릴스), 정사각 중에서 고릅니다.</p></div>
 </section>
 
 <section class="part" id="ytt">
   <button class="yt" data-yt="-NGwJLdah30" data-cc="ko" aria-label="유튜브 자막 예시 영상 재생"><img src="media/ytt_real.jpg?v=3" alt="유튜브 플레이어에서 ‘작년 여름의 색깔은 어땠지’ 자막이 보이는 화면" loading="lazy"></button>
-  <h2 class="red">켜고 끄는 유튜브 자막</h2>
-  <p>자막을 영상에 넣는 대신 유튜브 자막 파일(YTT)로 내보낼 수 있습니다. 위 영상은 실제 유튜브입니다. 재생한 뒤 플레이어의 자막 단추로 켜고 꺼 보세요. 색, 크기, 자리는 PC 웹 플레이어에서 그대로 보이고, 글꼴은 유튜브 글꼴로 바뀝니다. 휴대폰 앱과 TV에서는 기본 자막 모양으로 보일 수 있습니다.</p>
+  <h2 class="red">유튜브 자막(YTT) 내보내기 지원</h2>
+  <p>꾸민 자막을 영상에 넣는 대신, 유튜브에서 켜고 끌 수 있는 자막 파일로 내보냅니다. 위 영상은 실제 유튜브입니다. 재생한 뒤 플레이어의 자막 단추를 눌러 보세요.</p>
+  <p class="note">색, 크기, 자리는 PC 웹 플레이어 기준이며 글꼴은 유튜브 글꼴로 바뀝니다. 휴대폰 앱과 TV에서는 기본 자막 모양으로 보일 수 있습니다.</p>
 </section>
 
 <section class="part" id="yttfx">
   <video src="media/ytt_fx.mp4" poster="media/ytt_fx.jpg?v=2" aria-label="유튜브 플레이어에서 글리치, 타자기, 단어마다 다른 색, 부르는 단어에 상자, 노래방 자막이 차례로 나오는 모습" autoplay muted loop playsinline preload="none"></video>
-  <h2 class="blue">유튜브 자막에도 효과를</h2>
-  <p>글리치, 타자기, 단어마다 다른 색, 부르는 단어에 상자, 노래방. 위 화면은 PC 웹 유튜브에서 자막을 켜고 그대로 담은 모습입니다. <a href="https://youtu.be/eDVXgMTumtQ" target="_blank" rel="noopener">유튜브에서 직접 켜 보기</a></p>
+  <h2 class="blue">유튜브 자막으로 나가는 효과</h2>
+  <p>글리치, 타자기, 단어마다 다른 색, 부르는 단어에 상자, 노래방 효과를 유튜브 자막으로도 내보냅니다. PC 웹 유튜브에서 자막을 켠 모습입니다. <a href="https://youtu.be/eDVXgMTumtQ" target="_blank" rel="noopener">유튜브에서 직접 켜 보기</a></p>
 </section>
 
-<section class="duo flip" id="export">
-  <video src="media/export.mp4" poster="media/export.jpg" aria-label="영상을 내보내는 화면" autoplay muted loop playsinline preload="none"></video>
-  <div><h2>MP4로 내보내기</h2>
-  <p>화질과 구간을 정해 내보냅니다. 엔비디아, AMD, 인텔 그래픽 카드의 인코더를 쓸 수 있는 PC에서는 더 빠릅니다.</p></div>
+<section class="part" id="moods">
+  <video src="media/moods.mp4" poster="media/moods.jpg" aria-label="같은 배경에 분위기 열 가지를 차례로 얹은 모습" autoplay muted loop playsinline preload="none"></video>
+  <h2 class="amber">같은 배경, 다른 분위기</h2>
+  <p>비 오는 창문, 눈, 꽃잎, 불꽃놀이, 빛샘, 필름 입자 등 분위기 12가지가 들어 있어 영상을 따로 구하지 않아도 됩니다. 누르면 노래 끝까지 깔리고, 양과 빠르기를 조절할 수 있습니다.</p>
+</section>
+
+<section class="tools" id="tools">
+  <h2>함께 쓰는 편집 기능</h2>
+  <p>다른 편집 프로그램을 오가지 않고 마무리할 수 있도록, 영상 편집에 필요한 기본 기능도 갖췄습니다.</p>
+  <div class="grid">
+    <div class="wide" id="keys"><video src="media/keys.mp4?v=2" poster="media/keys.jpg?v=2" aria-label="그래프 창에서 움직임을 다듬는 화면" autoplay muted loop playsinline preload="none"></video>
+      <h3>키프레임과 그래프</h3><p>크기, 위치, 회전, 불투명도에 키를 찍고, 별도 그래프 창에서 시간과 속도를 곡선으로 다듬습니다. 움직이는 경로는 미리보기에 선으로 보입니다.</p></div>
+    <div id="style"><video src="media/style.mp4" poster="media/style.jpg" aria-label="글꼴과 등장 효과를 고르는 화면" autoplay muted loop playsinline preload="none"></video>
+      <h3>글꼴과 자막 효과</h3><p>글꼴 9종이 들어 있고, PC에 설치된 글꼴도 쓸 수 있습니다. 닦아내기, 글리치, 네온 같은 효과는 누르면 들어갑니다.</p></div>
+    <div id="mask"><img src="media/mask.webp" alt="‘베란다’ 글자 안에 저녁 풍경이 보이고, 문구를 ‘여름밤’으로 바꾸면 모양도 바뀐다." width="1920" height="540" loading="lazy">
+      <h3>글자 안에 영상 넣기</h3><p>텍스트를 마스크로 쓰면 영상이 글자 모양으로 보입니다. 문구를 고치면 모양도 함께 바뀝니다.</p></div>
+    <div id="blend"><video src="media/fire.mp4" poster="media/fire.jpg" aria-label="불꽃놀이 영상을 스크린으로 얹은 모습" autoplay muted loop playsinline preload="none"></video>
+      <h3>합성 모드 19가지</h3><p>스크린, 오버레이, 곱하기 등으로 영상을 겹칩니다. 검은 바탕의 불꽃놀이 영상을 ‘스크린’으로 얹은 모습입니다.</p></div>
+    <div id="export"><video src="media/export.mp4" poster="media/export.jpg" aria-label="영상을 내보내는 화면" autoplay muted loop playsinline preload="none"></video>
+      <h3>MP4 내보내기</h3><p>화질과 구간을 정해 내보냅니다. 엔비디아, AMD, 인텔 그래픽 카드의 인코더를 쓸 수 있는 PC에서는 더 빠릅니다.</p></div>
+  </div>
 </section>
 
 <section class="more">
@@ -145,10 +134,10 @@
 
 <section class="part" id="how">
   <div class="film">
-    <video src="media/howto.mp4?v=4" poster="media/how.jpg" controls preload="none" playsinline></video>
-    <button class="start" aria-label="사용법 영상 소리와 함께 보기"><span><i></i>사용법 영상 보기<small>6분 40초</small></span></button>
+    <video src="media/howto.mp4?v=5" poster="media/how.jpg" controls preload="none" playsinline></video>
+    <button class="start" aria-label="사용법 영상 소리와 함께 보기"><span><i></i>사용법 영상 보기<small>6분 52초</small></span></button>
   </div>
-  <div class="scenes wrap" aria-label="사용법 영상 장 고르기"><button data-t="0.1">처음</button><button data-t="6.5">시작하기</button><button data-t="16.2">노래와 배경 넣기</button><button data-t="31.4">자동 자막 만들기</button><button data-t="60">자막 고치기</button><button data-t="83.7">패널 나눠 보기</button><button data-t="111.8">자막 꾸미기</button><button data-t="145.3">분위기 얹기</button><button data-t="178.3">합성 모드</button><button data-t="198.6">글자 마스크</button><button data-t="219.1">움직임 넣기 (키)</button><button data-t="258.7">내보내기</button><button data-t="276.3">유튜브 자막(YTT)</button><button data-t="342.1">저장 · 옮기기 · 단축키</button><button data-t="361.2">완성 영상</button></div>
+  <div class="scenes wrap" aria-label="사용법 영상 장 고르기"><button data-t="0.1">처음</button><button data-t="6.5">시작하기</button><button data-t="16.2">노래와 배경 넣기</button><button data-t="31.4">자동 자막 만들기</button><button data-t="60.0">자막 고치기</button><button data-t="83.7">패널 나눠 보기</button><button data-t="111.8">자막 꾸미기</button><button data-t="145.3">분위기 얹기</button><button data-t="178.4">합성 모드</button><button data-t="198.6">글자 마스크</button><button data-t="219.1">움직임 넣기 (키)</button><button data-t="271.0">내보내기</button><button data-t="288.5">유튜브 자막(YTT)</button><button data-t="354.3">저장 · 옮기기 · 단축키</button><button data-t="373.4">완성 영상</button></div>
   <h2>처음부터 끝까지, 사용법</h2>
   <p>한 곡을 완성하는 과정을 그대로 보여 줍니다. 영상 아래의 이름을 누르면 그 장부터 봅니다.</p>
 </section>
