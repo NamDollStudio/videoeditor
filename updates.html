@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>업데이트 내역 — ND's VideoEditor</title>
+<meta name="description" content="ND's VideoEditor의 버전별 바뀐 점.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0e111a">
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css?v=16">
+</head>
+<body>
+
+<header class="top">
+  <div class="bar">
+    <a class="brand" href="index.html" aria-label="ND's VideoEditor 첫 화면"><img src="media/app-icon.png" alt="" width="34" height="34"><span><b>ND's</b> VideoEditor</span></a>
+    <nav>
+      <a href="index.html#how">사용법</a>
+      <a class="on" href="updates.html" aria-current="page">업데이트</a>
+      <a class="fix" href="help.html">실행이 안 될 때</a>
+      <a class="dl" href="index.html#get">다운로드</a>
+    </nav>
+  </div>
+</header>
+
+<main class="log">
+  <h1>업데이트 내역</h1>
+  <p class="lead">1.1.1부터는 새 버전이 나오면 앱 위쪽에 알림이 표시되며, 앱 안에서 업데이트할 수 있습니다. 1.1.0은 <a href="index.html#get">다운로드</a>에서 새 버전을 받아 새 폴더에 풀고, 설정을 이어 쓰려면 이전 폴더의 <code>data</code> 폴더를 옮겨 주세요.</p>
+
+  <!-- 목록은 scripts/updates.py가 notes/*.md로 만든다 -->
+  <!-- 목록 시작 -->
+  <article id="v1.1.1">
+    <header><h2>1.1.1</h2><time datetime="2026-12-13">2026년 12월 13일</time><em>최신 버전</em></header>
+    <div>
+      <p>1.1.1은 움직임(키) 편집을 크게 고친 버전입니다. 키를 그래프로 다듬고 숫자로 맞출 수 있으며, 텍스트에도 자막과 같은 효과를 넣을 수 있습니다. 다음 버전부터는 앱 안에서 업데이트됩니다.</p>
+      <img src="media/notes/1.1.1/editor.jpg" alt="움직이는 경로가 보이는 편집 화면" width="1800" height="1012" loading="lazy">
+      <h3>움직임과 키</h3>
+      <h4>그래프 창</h4>
+      <img src="media/notes/1.1.1/graph.jpg" alt="크기 키를 고른 그래프 창" width="1680" height="990" loading="lazy">
+      <p>키가 있는 블록을 두 번 누르거나 속성 탭의 ‘그래프로 고치기’를 누르면 별도 창으로 열립니다.</p>
+      <ul>
+        <li>크기, 위치 X, 위치 Y, 회전, 불투명도의 키를 한 화면에서 볼 수 있고, 타임라인과 같은 구간을 보여 줍니다.</li>
+        <li>위쪽 줄에서 키를 끌면 시간만, 아래 곡선에서 끌면 값도 함께 바뀝니다. 고른 키의 손잡이(○)로 곡선의 모양을 바꿉니다.</li>
+        <li>빈 곳을 끌어 여러 키를 고르면 상자로 한꺼번에 옮기거나 늘이고 줄일 수 있습니다.</li>
+        <li>고른 키의 시간과 값은 창 오른쪽 아래에 표시됩니다.</li>
+      </ul>
+      <h4>숫자로 맞추기</h4>
+      <ul>
+        <li>그래프 창과 속성 탭의 숫자 칸은 누르면 입력할 수 있고, 좌우로 끌어도 바뀝니다. Shift를 누르고 끌면 크게, Ctrl을 누르고 끌면 세밀하게 바뀝니다.</li>
+        <li>크기, 위치, 회전, 불투명도는 슬라이더 범위를 넘는 값도 입력할 수 있습니다.</li>
+      </ul>
+      <h4>움직이는 경로</h4>
+      <ul>
+        <li>위치 키가 있는 블록을 고르면 미리보기에 움직이는 경로가 선으로 보입니다. 선 위의 ◆를 끌면 위치가, 손잡이(○)를 끌면 휘는 모양이 바뀝니다.</li>
+        <li>새로 찍은 키는 키마다 멈추지 않고 자연스럽게 이어집니다. 멈추거나 튕기는 움직임은 그래프 창 위쪽의 단추로 고릅니다.</li>
+        <li>위치 X와 Y의 키는 함께 쓰거나, 시간과 움직임을 따로 바꿀 수 있습니다.</li>
+      </ul>
+      <h3>텍스트와 효과</h3>
+      <ul>
+        <li>텍스트 블록에도 자막과 같은 스타일, 등장, 움직임 효과를 넣을 수 있습니다.</li>
+        <li>효과 탭 위쪽에 묶음 단추(만들기, 분위기, 스타일, 등장, 움직임, 따라 부르기, 클립)가 생겨 원하는 효과로 바로 갈 수 있습니다.</li>
+      </ul>
+      <h3>미리보기</h3>
+      <img src="media/notes/1.1.1/outside.jpg" alt="화면 밖으로 나간 부분이 흐리게 보이는 미리보기" width="1136" height="648" loading="lazy">
+      <ul>
+        <li>고른 블록이 화면 밖으로 나가면 나간 부분이 흐리게 보입니다. 완성된 영상에는 나오지 않습니다.</li>
+        <li>재생을 멈추면 편집 표시가 다시 나옵니다.</li>
+      </ul>
+      <h3>타임라인</h3>
+      <ul>
+        <li>블록 아래에 표시되는 키(◆)를 타임라인에서 바로 끌어 옮길 수 있습니다.</li>
+        <li>‘영상 내내 보이기’가 ‘타임라인 길이에 맞추기’ 단추로 바뀌었습니다. 텍스트뿐 아니라 이미지와 영상에도 쓸 수 있으며, 영상은 원본 길이까지만 늘어납니다.</li>
+        <li>블록 사이의 빈 곳을 오른쪽 클릭하고 ‘빈틈 없애기’를 고르면 뒤의 블록이 앞으로 당겨집니다.</li>
+      </ul>
+      <h3>마스크</h3>
+      <ul>
+        <li>마스크로 쓸 블록을 보여 줄 영상의 바로 아래로 한 번에 옮기는 단추가 생겼습니다. 블록이 알맞은 자리에 없을 때 속성 탭의 마스크 항목에 나타납니다.</li>
+      </ul>
+      <h3>자막</h3>
+      <ul>
+        <li>자막을 직접 쓸 때 줄 끝에서 Enter를 누르면 다음 줄이 이어서 만들어집니다.</li>
+        <li>자막 목록에 더 많은 줄이 보입니다.</li>
+      </ul>
+      <h3>점검과 업데이트</h3>
+      <ul>
+        <li>도구 메뉴의 ‘내보내기 전 점검’이 영상이나 이미지가 없는 구간도 알려 줍니다.</li>
+        <li>새 버전이 나오면 화면 위쪽에 알림이 나타나고, 누르면 바뀐 내용을 확인한 뒤 앱 안에서 업데이트할 수 있습니다. 설정과 프로젝트는 그대로 남습니다.</li>
+        <li>폴더에서 앱이 아닌 실행 파일(ndsub.exe, ndvideo.exe)을 뺐습니다.</li>
+      </ul>
+      <p class="gh"><a href="https://github.com/NamDollStudio/videoeditor/releases/tag/v1.1.1">GitHub 배포 페이지</a></p>
+    </div>
+  </article>
+
+  <article id="v1.1.0">
+    <header><h2>1.1.0</h2><time datetime="2026-12-13">2026년 12월 13일</time></header>
+    <div>
+      <p>처음 공개한 버전입니다.</p>
+      <ul>
+        <li><b>자동 자막</b> – 한국어, 영어, 일본어 노래를 인터넷 연결 없이 받아 적어 타임라인에 놓습니다. 준비한 가사를 붙여 넣어 시간만 맞출 수도 있습니다.</li>
+        <li><b>자막 꾸미기</b> – 글꼴 9종과 등장 효과, 단어마다 색이 칠해지는 노래방 효과를 넣습니다.</li>
+        <li><b>영상 꾸미기</b> – 비, 눈, 꽃잎 등 분위기 12가지와 합성 모드 19가지, 글자 마스크, 키로 만드는 움직임을 지원합니다.</li>
+        <li><b>내보내기</b> – 가로, 세로, 정사각 영상과 켜고 끄는 유튜브 자막 파일(YTT)로 내보냅니다.</li>
+      </ul>
+      <p class="gh"><a href="https://github.com/NamDollStudio/videoeditor/releases/tag/v1.1.0">GitHub 배포 페이지</a></p>
+    </div>
+  </article>
+  <!-- 목록 끝 -->
+
+  <a class="back" href="index.html">첫 화면으로</a>
+</main>
+
+<footer>
+  <p>ND's VideoEditor © 2026 NamDoll · <a href="updates.html">업데이트 내역</a> · <a href="terms.html">이용약관</a> · <a href="opensource.html">오픈소스 라이선스</a></p>
+</footer>
+</body>
+</html>
