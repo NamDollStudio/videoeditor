@@ -167,7 +167,7 @@ main { max-width: var(--wide); margin: 0 auto; background: var(--col); padding-b
 .mini i { position: absolute; left: 12px; top: 14px; width: 58%; height: 6px; border-radius: 2px; background: rgba(255, 255, 255, .85); }
 .mini i + i { top: 27px; width: 72%; background: rgba(255, 255, 255, .4); }
 .mini em { position: absolute; right: 12px; bottom: 11px; width: 42px; height: 14px; border-radius: 2px; background: rgba(255, 255, 255, .85); }
-.mini.blue { background: #0f5fb0; } .mini.sac { background: #eceef2; } .mini.sac i { background: #3a4152; } .mini.sac i + i { background: #a4abba; } .mini.sac em { background: #0f5fb0; }
+.mini.blue { background: linear-gradient(90deg, #0f5fb0 50%, #403e3c 50%); } .mini.sac { background: #eceef2; } .mini.sac i { background: #3a4152; } .mini.sac i + i { background: #a4abba; } .mini.sac em { background: #0f5fb0; }
 .mini.ask { background: #f3f3f3; } .mini.ask i { background: #3a4152; } .mini.ask i + i { background: #a4abba; } .mini.ask em { background: #d5d8df; border: 1px solid #8d95a6; }
 .mini.av i { left: 50%; top: 16px; width: 36px; height: 44px; margin-left: -18px; border-radius: 4px 4px 18px 18px; background: var(--amber); }
 .mini.none { background: #10131c; border: 2px dashed #3a4258; } .mini.none i { left: 50%; top: 50%; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; border: 3px solid #5c667f; border-top-color: transparent; background: none; }
@@ -186,6 +186,9 @@ main { max-width: var(--wide); margin: 0 auto; background: var(--col); padding-b
 .do.two > li, .do.two .win { display: flex; flex-direction: column; }
 .win { margin: 14px 0 0 -52px; min-height: 190px; padding: 20px; border-radius: 3px; font-size: 14px; line-height: 1.6; color: #fff; background: #0f5fb0; flex: 1; align-items: flex-start; }
 .fixes .win.ask { margin: 18px 0 0; min-height: 0; max-width: 520px; color: #1b1f2a; background: #f3f3f3; display: flex; flex-direction: column; }
+.fixes section > p.same { margin-top: 26px; }
+.fixes .win.gray { margin: 14px 0 0; min-height: 230px; max-width: 520px; background: #403e3c; display: flex; flex-direction: column; }
+.win.gray kbd { background: #fff; color: #111; border-color: #fff; }
 .win.ask strong { font-size: 16px; font-weight: 600; } .win.ask kbd { border-color: #8d95a6; background: #fff; }
 .win strong { font-size: 20px; font-weight: 400; margin-bottom: 8px; }
 .win u { margin-top: 10px; text-underline-offset: 3px; }
