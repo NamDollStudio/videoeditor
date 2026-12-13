@@ -8,7 +8,7 @@
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0e111a">
 <link rel="icon" href="favicon.png">
-<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 
@@ -26,24 +26,32 @@
 
 <main class="fixes">
   <h1>실행이 안 될 때</h1>
-  <p class="lead">지금 보이는 화면을 고르면 해결 방법으로 이동합니다.</p>
+  <p class="lead">Windows 버전과 보안 설정에 따라 나오는 창이 다릅니다. 색이나 모양보다 <b>창에 적힌 글</b>을 보고 골라 주세요.</p>
 
   <nav class="pick" aria-label="증상 고르기">
-    <a href="#smartscreen"><span class="mini blue"><i></i><i></i><em></em></span><b>파란 창이 떴습니다</b><small>‘Windows의 PC 보호’</small></a>
-    <a href="#sac"><span class="mini sac"><i></i><i></i><em></em></span><b>앱이 차단되었다고 나옵니다</b><small>‘스마트 앱 컨트롤’</small></a>
+    <a href="#smartscreen"><span class="mini blue"><i></i><i></i><em></em></span><b>‘Windows의 PC 보호’</b><small>‘추가 정보’가 있는 창</small></a>
+    <a href="#publisher"><span class="mini ask"><i></i><i></i><em></em></span><b>‘게시자를 확인하지 못했습니다’</b><small>‘실행’과 ‘취소’가 있는 창</small></a>
+    <a href="#sac"><span class="mini sac"><i></i><i></i><em></em></span><b>‘스마트 앱 컨트롤’</b><small>앱이 차단되었다는 창</small></a>
+    <a href="#antivirus"><span class="mini av"><i></i></span><b>백신 프로그램이 막습니다</b><small>exe 파일이 사라졌을 때도</small></a>
     <a href="#nothing"><span class="mini none"><i></i></span><b>눌러도 창이 안 뜹니다</b><small>잠깐 떴다 사라질 때도</small></a>
     <a href="#save"><span class="mini save"><i></i><i></i></span><b>저장이 안 됩니다</b><small>폴더 위치 문제</small></a>
   </nav>
 
   <section id="smartscreen">
-    <h2>파란 창 ‘Windows의 PC 보호’</h2>
-    <p>가장 자주 나오는 창입니다. 프로그램에 아직 디지털 서명이 없어 나오며, 아래 순서로 두 번만 누르면 됩니다.</p>
+    <h2>‘Windows의 PC 보호’ 창</h2>
+    <p>프로그램에 아직 디지털 서명이 없어 나오는 창입니다. 보통 파란색이지만 색과 모양은 다를 수 있습니다. 아래 순서로 누릅니다.</p>
     <ol class="do two">
       <li><p><b>‘추가 정보’</b>를 누릅니다.</p>
         <div class="win blue" aria-hidden="true"><strong>Windows의 PC 보호</strong><span>Microsoft Defender SmartScreen에서 인식할 수 없는 앱의 시작을 차단했습니다.</span><u class="hit">추가 정보</u><div><kbd>실행 안 함</kbd></div></div></li>
       <li><p>새로 나온 <b>‘실행’</b>을 누릅니다.</p>
         <div class="win blue" aria-hidden="true"><strong>Windows의 PC 보호</strong><span>앱: NDsVideoEditor.exe<br>게시자: 알 수 없는 게시자</span><div><kbd class="hit">실행</kbd><kbd>실행 안 함</kbd></div></div></li>
     </ol>
+  </section>
+
+  <section id="publisher">
+    <h2>‘게시자를 확인하지 못했습니다’ 창</h2>
+    <p>인터넷에서 다운로드한, 서명이 없는 프로그램을 열 때 나오는 확인 창입니다. 파일 이름이 NDsVideoEditor.exe인지 확인하고 <b>‘실행’</b>을 누릅니다.</p>
+    <div class="win ask" aria-hidden="true"><strong>게시자를 확인하지 못했습니다. 그래도 이 소프트웨어를 실행하시겠습니까?</strong><span>이름: NDsVideoEditor.exe<br>게시자: 알 수 없는 게시자</span><div><kbd class="hit">실행</kbd><kbd>취소</kbd></div></div>
   </section>
 
   <section id="sac">
@@ -55,6 +63,16 @@
       <li><p>시작 메뉴에서 <b>‘Windows 보안’</b>을 엽니다.</p></li>
       <li><p><b>‘앱 및 브라우저 컨트롤’</b>을 누릅니다.</p></li>
       <li><p><b>‘스마트 앱 컨트롤 설정’</b>을 눌러 기능을 끕니다.</p></li>
+    </ol>
+  </section>
+
+  <section id="antivirus">
+    <h2>백신 프로그램이 막을 때</h2>
+    <p>백신이 실행을 막거나, 압축을 푼 폴더에서 exe 파일이 사라지는 경우입니다.</p>
+    <ol class="do path">
+      <li><p><b>공식 파일인지 확인합니다.</b> 이 사이트에서 다운로드했는지 확인하세요. 다른 곳에서 받은 파일이면 열지 말고 지우세요.</p></li>
+      <li><p><b>백신의 검사 기록이나 검역소를 봅니다.</b> NDsVideoEditor.exe가 있는지, 어떤 이유로 막았는지 확인합니다.</p></li>
+      <li><p><b>복원할지 직접 결정합니다.</b> 공식 파일이 잘못 탐지된 것으로 판단되면 그 파일만 복원하거나 허용합니다. 백신 전체를 끄지는 마세요.</p></li>
     </ol>
   </section>
 
